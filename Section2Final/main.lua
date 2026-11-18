@@ -1,29 +1,44 @@
-cPhysique = {" bloated,"," emaciated,"," big,"," malnourished,"," whimsical,"}
-cStature = {" genius,"," raggedy,"," cross-eyed,"," drunk,"," questionable,"}
-cQuirk = {" furry"," wet"," silly"," deflated"}
-myText = "I am a"
 require("L5")
 
+-- Windows
+
+colors = {
+    {255, 232, 0},
+    {255, 75, 176},
+    {0, 120, 191},
+    {0, 0, 0}
+}
+
 function setup()
-size(600, 400)
-angleMode(DEGREES)
-frameRate(60)
-windowTitle("Array + Function")
+  
+    size(600, 400)
+    frameRate(9)
+    windowTitle("Windows")
 
-describe('Black background with white text.')
-
-background(0)
-textAlign(CENTER)
-textSize(24)
-sentenceBuilder(30)
 end
 
-function mouseClicked()
-background(0)
-sentenceBuilder()
-end
+function draw()
 
+    background(9, 100, 31)
+   
+    for x = 0, 500, 100 do
 
-function sentenceBuilder()
-text(myText..random(cPhysique)..random(cStature)..random(cQuirk).." homunculus.", width/2, height/2)
+        for y = 0, 300, 100 do
+
+            fill(random(colors))
+
+            rect(x, y, 100, 100)
+
+            fill(0, 0, 0)
+
+            circle(
+                x + 90,
+                y + 90,
+                60 + random(20)
+            )
+  save('mySketch.png')
+        end
+
+    end
+
 end
